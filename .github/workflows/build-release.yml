@@ -47,7 +47,7 @@ jobs:
         run: xvfb-run -a python -m unittest discover -s tests_gui -v
       - name: Build native executable and smoke test frozen GUI
         run: python scripts/build_release.py --expected-target ${{ matrix.target }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.target }}
           path: release/*
