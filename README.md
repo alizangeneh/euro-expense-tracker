@@ -8,14 +8,16 @@ A free, open-source desktop application for managing personal spending in euros.
 
 ## Download
 
-Visit [GitHub Releases](https://github.com/alizangeneh/euro-expense-tracker/releases) after the first successful tagged build. Choose the asset matching your system, extract it, and launch the application. No separate Python installation is needed for frozen releases.
+Visit [GitHub Releases](https://github.com/alizangeneh/euro-expense-tracker/releases). Choose the asset matching your system, extract it, and launch the application. No separate Python installation is needed for frozen releases.
 
-| Platform | Release asset (v1.0.0 example) | Launch |
+| Platform | Release asset (v1.0.1 example) | Launch |
 | --- | --- | --- |
-| Windows x64 | `Euro-Expense-Tracker-v1.0.0-windows-x64.zip` | `ExpenseTracker.exe` |
-| Linux x64 | `Euro-Expense-Tracker-v1.0.0-linux-x64.tar.gz` | `./ExpenseTracker` |
-| macOS Intel | `Euro-Expense-Tracker-v1.0.0-macos-x64.zip` | `ExpenseTracker.app` |
-| macOS Apple Silicon | `Euro-Expense-Tracker-v1.0.0-macos-arm64.zip` | `ExpenseTracker.app` |
+| Windows x64 | `Euro-Expense-Tracker-v1.0.1-windows-x64.zip` | `ExpenseTracker.exe` |
+| Linux x64 | `Euro-Expense-Tracker-v1.0.1-linux-x64.tar.gz` | `./ExpenseTracker` |
+| macOS Intel | `Euro-Expense-Tracker-v1.0.1-macos-x64.zip` | `ExpenseTracker.app` |
+| macOS Apple Silicon | `Euro-Expense-Tracker-v1.0.1-macos-arm64.zip` | `ExpenseTracker.app` |
+
+The portable archives contain the executable (or complete macOS app bundle), `START_HERE.txt`, and license notices. Full documentation and screenshots remain here in the repository.
 
 See the [installation guide](docs/INSTALL.md) for platform requirements, security prompts, and checksum verification. Releases are unsigned/unnotarized; native build compatibility is subject to the CI results and the OS version used to build the binaries.
 
@@ -67,7 +69,7 @@ Existing CSV schema is unchanged: `id,date,category,description,payer,amount_eur
 
 ## Build and release
 
-GitHub Actions runs tests, builds native executables and verifies that the frozen GUI starts and saves a disposable test expense. A version tag matching `VERSION` (for example `v1.0.0`) publishes all four verified packages and `SHA256SUMS.txt` in GitHub Releases. Branch builds and manual runs produce downloadable Actions artifacts without publishing a release. See [publishing instructions](docs/PUBLISHING.md).
+GitHub Actions runs tests, builds native executables and verifies that the frozen GUI starts and saves a disposable test expense. A version tag matching `VERSION` (for example `v1.0.1`) publishes all four verified packages and `SHA256SUMS.txt` in GitHub Releases. Branch builds and manual runs produce downloadable Actions artifacts without publishing a release. See [publishing instructions](docs/PUBLISHING.md).
 
 ## License
 

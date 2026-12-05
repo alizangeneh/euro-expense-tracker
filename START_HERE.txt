@@ -1,0 +1,30 @@
+EURO EXPENSE TRACKER - QUICK START
+==================================
+Free, open-source, local CSV expense management.
+
+1. Extract the entire archive into a normal writable folder.
+2. Windows: double-click ExpenseTracker.exe.
+   Linux: run ./ExpenseTracker from a graphical desktop terminal
+          (if necessary: chmod +x ExpenseTracker).
+   macOS: open ExpenseTracker.app; keep the entire app bundle intact.
+3. No separate Python installation is needed for these binaries.
+
+YOUR DATA
+Windows/Linux: expenses.csv is created beside the executable.
+macOS: ~/Library/Application Support/Euro Expense Tracker/expenses.csv
+Before upgrading, close the app and back up your CSV. Replace only the
+executable or .app, not your data. Verify the record count after upgrading.
+Use Open CSV folder or Backup CSV in the application to find or back up data.
+
+SECURITY AND HELP
+These builds are not officially signed/notarized. Verify the download origin
+and SHA256SUMS.txt before launching. Follow your system's security policy.
+Do not disable operating-system security features globally.
+
+Full instructions, troubleshooting and source code:
+https://github.com/alizangeneh/euro-expense-tracker
+https://github.com/alizangeneh/euro-expense-tracker/blob/main/docs/INSTALL.md
+
+LICENSES
+LICENSE, THIRD_PARTY_NOTICES.md and third-party-licenses/ are distribution
+notices. They are not runtime dependencies, but should accompany redistribution.

@@ -64,6 +64,13 @@ def collect_notices(dest):
                     shutil.copyfile(path, dest / f"{name}-{i}-{path.name}")
 
 
+def stage_distribution_files(stage):
+    """Keep the portable download small; retain runtime license notices."""
+    for doc in ("LICENSE", "THIRD_PARTY_NOTICES.md", "START_HERE.txt"):
+        shutil.copy2(ROOT / doc, stage / doc)
+    collect_notices(stage / "third-party-licenses")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--expected-target")
@@ -96,11 +103,7 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp) / name
         stage.mkdir()
-        for doc in ("LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "PRIVACY.md"):
-            shutil.copy2(ROOT / doc, stage / doc)
-        shutil.copytree(ROOT / "docs", stage / "docs")
-        shutil.copytree(ROOT / "assets", stage / "assets")
-        collect_notices(stage / "third-party-licenses")
+        stage_distribution_files(stage)
         if mac:
             # ditto preserves app bundle symlinks, executable permissions and metadata.
             run("ditto", str(binary), str(stage / binary.name))

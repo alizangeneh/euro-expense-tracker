@@ -2,6 +2,8 @@
 
 Download from the project's GitHub Releases page. Extract the entire archive before launching. The standard binaries are intended for 64-bit Windows 10/11, compatible x86-64 Linux systems (built on Ubuntu 22.04; glibc 2.35 or later is generally required), and macOS Intel/Apple Silicon (built on macOS 15; older releases are not guaranteed). Only the four CI runner targets are checked by the workflow. No installer is needed.
 
+The release archive includes a quick-start text file and license notices. Complete documentation is available in the repository. Keep the macOS app bundle intact.
+
 ## Windows
 
 1. Extract the Windows ZIP into a writable folder such as `Documents\EuroExpenseTracker`.
@@ -30,7 +32,7 @@ Compare its SHA-256 hash with the matching line in `SHA256SUMS.txt` from the sam
 Windows PowerShell:
 
 ```powershell
-Get-FileHash .\Euro-Expense-Tracker-v1.0.0-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Euro-Expense-Tracker-v1.0.1-windows-x64.zip -Algorithm SHA256
 ```
 
 Linux: `sha256sum <archive>`; macOS: `shasum -a 256 <archive>`. Substitute the actual filename.
