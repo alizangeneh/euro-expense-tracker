@@ -1,0 +1,82 @@
+name: Build, test and release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2025, target: windows-x64, architecture: x64}
+          - {os: ubuntu-22.04, target: linux-x64, architecture: x64}
+          - {os: macos-15-intel, target: macos-x64, architecture: x64}
+          - {os: macos-15, target: macos-arm64, architecture: arm64}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.architecture }}
+      - name: Install Linux GUI dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth python3-tk tk fonts-dejavu-core
+      - name: Verify tag and version
+        shell: bash
+        run: |
+          python scripts/check_version.py
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Run storage and logic regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Test source GUI (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python -m unittest discover -s tests_gui -v
+      - name: Build native executable and smoke test frozen GUI
+        run: python scripts/build_release.py --expected-target ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: release/*
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    name: Publish GitHub release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+      - name: Verify all four packages and create checksums
+        run: python3 scripts/check_release.py release-assets
+      - name: Publish all verified assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" release-assets/* --verify-tag --title "Euro Expense Tracker $TAG" --generate-notes
